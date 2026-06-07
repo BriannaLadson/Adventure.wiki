@@ -1,15 +1,9 @@
-# Adventure
-Adventure is ~~supposed to be~~ a sandbox RPG made with Python and Tkinter. Players are let loose in a fantasy procedurally generated world to do whatever.
+# Adventure v0.3.0
+Build a life for yourself in a procedurally generated fantasy world.
+
+Adventure is a sandbox RPG simulation focused on exploration, professions, organizations, and emergent storytelling.
 
 ***
-## Devlogs
-1. [I'm Creating a 2D Open World RPG in Python Tkinter](https://github.com/BriannaLadson/Adventure/wiki/I'm-Creating-a-2D-Open-World-Game-RPG-in-Python-Tkinter)
-2. [I Added Mining to My Python Tkinter RPG](https://github.com/BriannaLadson/Adventure/wiki/I-Added-Mining-to-My-Python-Tkinter-RPG)
 
-***
 ## Modding
-Before generating a new game world you can choose what type of game content to play with.
-
-* Ores
-* Ore Deposits
-* World Settings
+* [Installing Mods]()
