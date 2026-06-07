@@ -7,4 +7,4 @@ Adventure is a sandbox RPG simulation focused on exploration, professions, organ
 
 ## Modding
 * [Installing Mods](https://github.com/BriannaLadson/Adventure/wiki/Installing-Mods)
-* [World Settings]()
+* [World Settings](https://github.com/BriannaLadson/Adventure/wiki/World-Settings)
