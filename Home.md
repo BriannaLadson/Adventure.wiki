@@ -4,6 +4,9 @@ Build a life for yourself in a procedurally generated fantasy world.
 Adventure is a sandbox RPG simulation focused on exploration, professions, organizations, and emergent storytelling.
 
 ***
+
+## Features & Systems
+
 * [Natural Resources](https://github.com/BriannaLadson/Adventure/wiki/Natural-Resources)
 
 ***
