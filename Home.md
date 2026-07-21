@@ -6,7 +6,7 @@ Adventure is a sandbox RPG simulation focused on exploration, professions, organ
 ***
 
 ## Getting Started
-* [Controls]()
+* [Controls](https://github.com/BriannaLadson/Adventure/wiki/Controls)
 
 ***
 
