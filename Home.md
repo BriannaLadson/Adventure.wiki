@@ -1,4 +1,4 @@
-# Adventure v0.10.0
+# Adventure v0.10.1
 Build a life for yourself in a procedurally generated fantasy world.
 
 Adventure is a sandbox RPG simulation focused on exploration, professions, organizations, and emergent storytelling.
