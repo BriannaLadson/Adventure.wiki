@@ -1,4 +1,4 @@
-# Adventure v0.10.1
+# Adventure v0.11.0
 Build a life for yourself in a procedurally generated fantasy world.
 
 Adventure is a sandbox RPG simulation focused on exploration, professions, organizations, and emergent storytelling.
@@ -15,6 +15,7 @@ Adventure is a sandbox RPG simulation focused on exploration, professions, organ
 * [Items](https://github.com/BriannaLadson/Adventure/wiki/Items)
 * [Market](https://github.com/BriannaLadson/Adventure/wiki/Market)
 * [Natural Resources](https://github.com/BriannaLadson/Adventure/wiki/Natural-Resources)
+* [Needs]()
 * [Professions](https://github.com/BriannaLadson/Adventure/wiki/Professions)
   - [Cartographers](https://github.com/BriannaLadson/Adventure/wiki/Cartographers)
 
