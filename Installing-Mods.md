@@ -1,100 +1,156 @@
 # Installing Mods
-Adventure uses a JSON-based modding system. Most game content can be modified without changing any Python code.
 
-Mods are installed by placing JSON files inside the game's data folder.
+Adventure uses a JSON-based modding system. Supported game data can be modified without changing Python code.
+
+Mods are installed by placing JSON files inside the game's `data` folder.
 
 ***
 
 ## Data Folder
-The data folder contains the files used to generate the game world.
+
+The `data` folder contains definitions used to initialize game content and generate worlds.
+
+Use the existing files as references for the required structure and fields.
 
 ***
 
 ## File Prefixes
-Adventure uses file prefixes to determine how a JSON file should be loaded.
 
-When creating a new data file, the filename must begin with the appropriate prefix.
+Adventure uses filename prefixes to determine how JSON files should be loaded.
 
-### Race Files
-Files containing race definitions must begin with:
+| Prefix | Content | Example |
+| --- | --- | --- |
+| `races_` | Races and civilization settings | `races_mymod.json` |
+| `namesystems_` | Name generation systems | `namesystems_mymod.json` |
+| `dietaryprofiles_` | Dietary profiles | `dietaryprofiles_mymod.json` |
+| `fruits_` | Fruit varieties | `fruits_mymod.json` |
+| `ores_` | Ore types | `ores_mymod.json` |
+| `metals_` | Metals used to generate bars, coins, and pickaxes | `metals_mymod.json` |
+| `professions_` | Custom profession names and IDs | `professions_mymod.json` |
+| `skills_` | Skill definitions | `skills_mymod.json` |
 
-```races_```
+Custom profession definitions do not automatically implement new production behavior. Additional behavior may require Python changes.
 
-Examples:
-* races_standard.json
-* races_elves.json
-* races_mymod.json
+### World Settings
 
-### Name System Files
-Files containing name system definitions must begin with:
+World settings use the exact filename:
 
-```namesystems_```
+`world_settings.json`
 
-Examples:
-* namesystems_standard.json
-* namesystems_fantasy.json
-* namesystems_mymod.json
+This file contains world generation, biome, resource range, and calendar settings. Edit the existing file rather than creating a prefixed alternative.
 
 ### Why Prefixes Matter
-Adventure uses the filename prefix to determine how the contents of a file should be processed.
 
-For example:
+For example, `races_elves.json` is recognized as race data. A file named `elves.json` has no recognized prefix and is ignored.
 
-```races_elves.json```
-
-will be loaded as race data, while:
-
-```elves.json```
-
-may be ignored because it does not contain a recognized prefix.
-
-When creating new content, always use the correct prefix for the type of data you are adding.
+Files must also end in `.json`.
 
 ***
 
 ## Creating a Mod
-The easiest way to create a mod is to copy one of the existing JSON files and modify it.
+
+The easiest way to create a mod is to copy an existing JSON file and use its structure as a reference.
 
 For example:
 
-```races_standard.json```
+1. Copy `fruits_standard.json`.
+2. Rename the copy to `fruits_mymod.json`.
+3. Keep only the definitions needed for your mod.
+4. Give new content unique IDs.
+5. Edit the definitions and test them in a new world.
 
-could be copied and renamed to:
+Renaming a file does not change the IDs inside it.
 
-```races_my_mod.json```
+***
 
-You can then edit the contents without affecting the original file.
+## Metals and Generated Items
+
+Metal definitions contain a name and base value:
+
+```json
+{
+	"silver": {
+		"name": "Silver",
+		"base_value": 15
+	}
+}
+```
+
+The game automatically generates:
+
+- `silver_bar`
+- `silver_coin`
+- `silver_pickaxe`
+
+The generated bar's smelting recipe references `silver_ore`. Add that ore to an `ores_` file as well.
+
+Wine types and brewing recipes are similarly generated from fruit definitions.
+
+Separate `bars_` and `coins_` files are no longer used in v0.18.0.
+
+***
+
+## References Between Files
+
+Some definitions refer to other content by ID.
+
+For example:
+
+- Races reference dietary profiles and name systems.
+- Civilization settings reference currencies, professions, and building types.
+- Fruit definitions reference biomes.
+- Generated metal bars reference matching ore IDs.
+
+Referenced IDs must exist. Display names do not replace IDs.
 
 ***
 
 ## Combining Mods
-Adventure loads data from multiple JSON files. This allows you to organize content into separate files.
 
-This makes it easier to manage large amounts of custom content.
+Adventure reads recognized JSON files from the `data` folder, but support for combining definitions depends on the loader.
+
+Use unique IDs and avoid relying on file loading order. Some loaders replace an entire collection rather than merging definitions across files.
+
+Copying a standard file and changing its filename does not guarantee that both files' definitions will be combined.
 
 ***
 
 ## Recommended Workflow
-1. Create a backup of your save files.
-2. Copy an existing JSON file.
-3. Rename the copy.
-4. Make your changes.
-5. Generate a new world to test the mod.
+
+1. Back up your saves and original data files.
+2. Choose the appropriate existing file as a reference.
+3. Create or edit definitions using the correct filename.
+4. Check IDs and references.
+5. Validate the JSON.
+6. Generate a new world and test the changes.
 
 ***
 
 ## Troubleshooting
 
 ### My changes aren't appearing
-World generation data is created when a new world is generated. If you modify races, biomes, name systems, or world settings, you may need to start a new game and generate a new world before the changes become visible.
+
+Existing saves retain previously generated content. Start a new game and generate a new world when testing data changes.
+
+Also check that the filename has a recognized prefix and ends in `.json`. World settings must be stored in `world_settings.json`.
+
+### Content disappears when I add another file
+
+Some loaders replace their collection when another file of the same type is loaded.
+
+Combine the relevant definitions into one file for that data type, or update the loader to merge definitions.
 
 ### The game crashes after I edit a JSON file
-JSON files must follow proper JSON syntax.
 
-Common mistakes include:
-* Missing commas
-* Missing quotation marks
-* Missing brackets ({}, [])
-* Invalid color values
+Check both JSON syntax and the values expected by the game.
 
-If the game fails to load after editing a file, validate the JSON and check for syntax errors.
+Common problems include:
+
+- Missing commas or quotation marks
+- Trailing commas
+- Missing or mismatched braces and brackets
+- Missing required fields
+- References to IDs that do not exist
+- Invalid color values or resource ranges
+
+A file can contain valid JSON and still have invalid game data. Compare its structure and values with the standard definitions.
