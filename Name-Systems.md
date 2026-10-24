@@ -168,6 +168,14 @@ namesystems_elves.json
 
 ---
 
+### Loading Multiple Files
+
+The current loader replaces the loaded Name System collection each time it processes a `namesystems_` file.
+
+To ensure all required systems remain available, keep your standard and custom Name Systems together in one file. Do not rely on multiple files being merged.
+
+---
+
 ## Civilization Names
 
 Name Systems can also be used to generate civilization names.
@@ -263,3 +271,5 @@ Check for:
 * Missing quotation marks
 * Missing brackets (`{}`, `[]`)
 * Incorrect JSON formatting
+* Empty lists inside `parts`. Each list must contain at least one string.
+* Referenced Name Systems being replaced when another `namesystems_` file loads.
