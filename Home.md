@@ -26,5 +26,6 @@ Adventure is a sandbox RPG simulation focused on exploration, professions, organ
 * [World Settings](https://github.com/BriannaLadson/Adventure/wiki/World-Settings)
 * [Biomes](https://github.com/BriannaLadson/Adventure/wiki/Biomes)
 * [Dietary Profiles](https://github.com/BriannaLadson/Adventure/wiki/Dietary-Profiles)
+* [Fruits](https://github.com/BriannaLadson/Adventure/wiki/Fruits)
 * [Name Systems](https://github.com/BriannaLadson/Adventure/wiki/Name-Systems)
 * [Races](https://github.com/BriannaLadson/Adventure/wiki/Races)
