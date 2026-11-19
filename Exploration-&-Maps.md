@@ -2,64 +2,49 @@
 
 Adventure's world contains procedurally generated civilizations, settlements, and regional environments.
 
-Players can travel across the overworld, enter local maps, discover settlements, and purchase maps containing destination coordinates.
+Travel across the overworld, enter towns and wilderness maps, discover settlements, and use maps to find new destinations.
 
-***
+---
 
-# Overworld Travel
+## Overworld Travel
 
 The overworld represents the world at a regional scale.
 
-Movement supports eight directions:
+Movement supports eight directions using the arrow keys and number keys. See [Controls](Controls) for the full movement layout.
 
-- North
-- South
-- East
-- West
-- Northeast
-- Northwest
-- Southeast
-- Southwest
+The world wraps at its edges. Traveling beyond one edge places the character on the opposite side.
 
-The world wraps at its edges. Traveling beyond one edge places the player on the opposite side.
-
-***
-
-## Travel Time
+### Travel Time
 
 Overworld movement advances game time.
 
 Travel time depends on:
 
 - Local map size
-- The player's Speed skill
+- The character's Speed skill
 - Carried weight relative to carrying capacity
 
 Higher Speed reduces travel time. Over-encumbrance increases it.
 
-Character needs decrease as time advances, so carry compatible supplies before undertaking a journey.
+Needs decrease as time advances, so carry enough compatible food and drink for the journey.
 
-***
+NPC activity also continues as time passes, including offscreen town activity and migration between settlements.
 
-# Local Maps
+---
 
-Entering a region switches from overworld travel to local movement.
+## Local Maps
 
-Settlement regions provide town maps containing buildings. Other regions provide biome-based local maps.
+Press **5** while on the overworld to enter the current region.
 
-The player's entry position depends on the direction from which they last traveled on the overworld.
+Settlement regions provide town maps containing buildings and residents. Other regions provide biome-based wilderness maps.
 
-Moving beyond a local map's boundary returns the player to the overworld.
+The character's entry position depends on the direction from which they last traveled on the overworld. For example, traveling north places them near the southern edge of the local map.
 
-Local movement takes one tick per movement command.
+Move beyond a local map's boundary to return to the overworld.
 
-***
+### Buildings
 
-## Buildings
-
-Buildings provide access to settlement activities.
-
-Current interactive buildings include:
+Step onto a building's entrance to open its interaction window.
 
 | Building | Function |
 | --- | --- |
@@ -67,103 +52,107 @@ Current interactive buildings include:
 | Bank | Exchange currency and manage checking accounts |
 | Mine | Gather ore while carrying a pickaxe |
 
-Approaching a building's entrance opens its interaction popup.
+---
 
-***
+## Discovering Settlements
 
-# Discovering Settlements
-
-While on the overworld, the player discovers settlements in their current tile and the eight surrounding tiles.
+Characters discover settlements in their current overworld tile and the eight surrounding tiles.
 
 Discovery also works across the world's wrapped edges.
 
-Newly discovered settlements are added to the character's known locations.
+Newly discovered settlements are added to that character's known locations and displayed on their overworld map.
 
-***
+### Known Locations
 
-## Known Locations
-
-The Character Sheet's location list displays discovered settlement names and overworld coordinates.
+Open the Character Sheet with **@** and select the Locations tab to view discovered settlement names and coordinates.
 
 The list can be sorted by:
 
 - Name
 - Distance
 
-Discovering a settlement records its actual coordinates. This is separate from the potentially inaccurate coordinates written on a purchased map.
+Location knowledge belongs to the individual character.
 
-***
+Discovering a settlement records its actual coordinates. This is separate from the potentially inaccurate coordinates written on a map item.
 
-# Maps
+---
+
+## Map Items
 
 Maps are individual inventory items containing information about a particular settlement.
 
-Cartographers produce maps using Parchment and Ink. These maps can be purchased from settlement Markets when available.
+Cartographers produce maps using Parchment and Ink. Maps can be purchased from settlement Markets when available, and characters with the Cartography skill can draw their own.
 
-Each map has:
+Each map records:
 
 - A destination name
-- Recorded overworld coordinates
-- A cartography level
-- An optional creator
+- Overworld coordinates
+- A Cartography level
+- A creator, when provided
 
-The map's description contains its recorded coordinates.
+The map's description includes its recorded coordinates.
 
-***
+### Following a Map
 
-## Following a Map
+1. Obtain a map.
+2. Check its destination and recorded coordinates.
+3. Travel toward those coordinates on the overworld.
+4. Find the destination through normal settlement discovery.
 
-1. Obtain a map from a Market.
-2. Check the destination and coordinates in its item information.
-3. Travel toward the recorded overworld coordinates.
-4. Look for the destination through normal settlement discovery.
+A map provides directions rather than automatic travel. Its recorded coordinates may be inaccurate.
 
-A map provides information rather than automatic travel.
+### Drawing a Map
 
-***
+Drawing a map requires:
 
-## Map Accuracy
+- A known destination
+- The Cartography skill
+- One Parchment, including supported species-specific parchment variants
+- One Ink
 
-Maps are not always accurate.
+Drawing consumes the materials, advances time by 60 ticks, and awards Cartography XP upon completion.
 
-When a map is created, its cartography level determines the percentage chance that its coordinates will be correct.
+The finished map is added to the character's inventory.
 
-| Cartography Level | Chance of Correct Coordinates |
+### Map Accuracy
+
+The creator's Cartography level determines the percentage chance of recording the destination's correct coordinates.
+
+| Cartography Level | Chance of Passing the Accuracy Check |
 | --- | --- |
 | 1 | 1% |
 | 25 | 25% |
 | 50 | 50% |
+| 75 | 75% |
 | 100 | 100% |
 
-If the accuracy check fails, the recorded coordinates are randomly selected from the entire world.
+If the check fails, the recorded coordinates are randomly selected from the entire world.
 
-An inaccurate map can therefore direct the player far from its intended destination. Its coordinates are not simply a small offset from the correct location.
+An inaccurate map can therefore direct the character far from the intended destination.
 
-***
+### Map Prices
 
-## Map Prices
+A map's base value combines:
 
-A Cartographer's generated map value combines:
+- The base value of Parchment
+- The base value of Ink
+- Its Cartography level
 
-- The local cost of Parchment
-- The local cost of Ink
-- The map's cartography level
+Market prices then reflect the settlement economy's pricing modifiers.
 
-Market pricing then applies the settlement economy's modifiers.
+Higher-level maps have higher base values, but price alone does not guarantee correct coordinates.
 
-Higher-quality maps generally start with higher values, but price alone does not guarantee accurate coordinates.
+---
 
-***
-
-# Planning a Journey
+## Planning a Journey
 
 Exploration connects several systems:
 
-- Markets provide supplies and potential trading opportunities.
-- Banks exchange foreign currency.
-- Mining provides goods that may sell for more elsewhere.
+- Markets provide supplies and trading opportunities.
+- Banks exchange foreign currency for local currency.
+- Mining and gathering provide goods to sell.
 - Strength determines carrying capacity.
 - Speed and encumbrance affect travel time.
 - Dietary compatibility determines which supplies sustain the character.
 
-A distant destination may offer better prices or different goods, but reaching it requires enough supplies and manageable carried weight.
+A distant settlement may offer different goods or better prices. Reaching it requires sufficient supplies and manageable carried weight.
