@@ -1,174 +1,175 @@
-# Overview
+# Market
 
-Markets are settlement buildings where the player can trade goods with the local economy.
+Markets are settlement buildings where characters buy and sell goods through the local economy.
 
-Markets provide access to items produced by local professions and stored within the settlement's economy, as well as items sold by the player.
+Available items, prices, and accepted currency depend on the settlement.
 
-The items available, prices, and currency used by a Market depend on the settlement.
+---
 
-Availability is not guaranteed. A settlement must produce an item or acquire it through trade before it can sell it.
+## Accessing a Market
 
-***
+Enter a town and step onto a Market's entrance to open its trading window.
 
-# Trading
+The window displays your balance in the settlement's currency and contains two tabs:
 
-The Market popup contains two tabs:
+- **Buy:** Goods available from the settlement.
+- **Sell:** Goods in your inventory.
 
-- **Buy:** Items available from the settlement.
-- **Sell:** Items in the player's inventory.
+Markets within the same settlement share its stock and prices.
 
-The popup displays both the settlement's available currency and the player's balance in that currency.
-
-***
+---
 
 ## Buying Items
 
-The player can select an available item and click **Buy Item** to purchase one unit.
+Select an item in the **Buy** tab, then click **Buy Item** to purchase one unit.
 
-When buying an item:
+A purchase requires:
 
-1. The Market checks whether the item is available.
-2. The game checks whether the player has enough settlement currency.
-3. The payment is transferred from the player to the settlement.
-4. The item is removed from the settlement's inventory.
-5. The item is added to the player's inventory.
+- At least one unit available in Market stock
+- Enough local currency in your wallet
+
+Successful purchases remove the payment from your wallet and transfer the item from the Market to your inventory.
 
 The Buy list displays:
 
 - Item name
 - Available quantity
-- Current price
+- Current price per unit
 - Creator, when recorded
 
-Purchased items contribute to the player's encumbrance.
+Purchased items contribute to encumbrance.
 
-***
+---
 
 ## Selling Items
 
-The player can select an item from their inventory and click **Sell Item** to sell one unit.
+Select an item in the **Sell** tab, then click **Sell Item** to sell one unit.
 
-When selling an item:
-
-1. The game checks whether the player has the item.
-2. The game checks whether the settlement can afford it.
-3. The item is transferred to the settlement's inventory.
-4. Payment is transferred from the settlement to the player's wallet.
+Successful sales remove the item from your inventory, add it to Market stock, and pay you in the settlement's currency.
 
 The Sell list displays:
 
 - Item name
 - Carried quantity
-- Current price
+- Current price per unit
 
-A settlement must have enough currency available to purchase an item from the player.
+Markets have unlimited transaction funding. Sales are not restricted by the settlement's treasury balance.
 
-***
+Item stock remains limited: unlimited funding does not mean unlimited goods.
 
-## Item Filters
+---
 
-A category dropdown above the tabs filters both the Buy and Sell lists.
+## Category Filters
+
+The category dropdown filters both the Buy and Sell lists.
 
 Items can belong to multiple categories. For example, a pickaxe may appear under both **Tools** and **Pickaxes**.
 
-Selecting **All** displays every available item, including items without categories.
+Select **All** to display every item in the current list, including items without categories.
 
-Both lists have vertical scrollbars.
+Both lists support vertical scrolling.
 
-***
+---
 
-# Currency
+## Currency
 
-Each Market uses the currency associated with its settlement.
-
-Examples:
-
-- Humans use Gold Coins.
-- Dwarves use Platinum Coins.
-
-The player and each settlement maintain separate currency balances.
-
-Coins have a base value of 1. Their purchasing power depends on local item prices.
-
-Foreign currency can be exchanged at Banks.
-
-***
-
-# Settlement Wealth
-
-Each settlement has its own currency reserves.
-
-A settlement's ability to purchase items from the player depends on its available balance.
-
-If a settlement runs out of currency, it cannot purchase additional items until it gains more. Currency can enter the settlement through player purchases and local coin production.
-
-***
-
-# Market Pricing
-
-Item prices are determined by the settlement economy.
-
-An item's current value is affected by:
-
-- Base item value
-- Local supply
-- Local demand
-
-Base value is a starting point, not a guaranteed selling price.
-
-***
-
-## Supply
-
-Supply represents the quantity of an item available within a settlement.
-
-Abundant items tend to become less valuable, while scarce items can become more valuable.
-
-For example, a settlement with many miners may accumulate enough ore to drive its price well below its base value.
-
-***
-
-## Demand
-
-Demand increases when professions require ingredients that are unavailable or insufficiently supplied.
-
-For example, Smelters require coal to produce metal bars. If coal is unavailable, their attempted production increases demand for coal.
-
-Blacksmiths require metal bars, coal, and wood to produce pickaxes. Shortages of these ingredients can limit pickaxe availability.
-
-***
-
-# Item Availability
-
-Market stock depends on local production and trade.
-
-Having workers in a profession does not guarantee that their products will be available. Production also depends on resources, ingredients, and competing uses for those ingredients.
+Each Market uses its settlement's designated currency.
 
 For example:
 
-- Miners gather ore.
-- Smelters consume ore and coal to produce bars.
-- Coinsmiths consume bars and coal to produce currency.
-- Blacksmiths consume bars, coal, and wood to produce pickaxes.
+- Human settlements use Gold Coins.
+- Dwarven settlements use Platinum Coins.
 
-Coinsmiths and Blacksmiths compete for some of the same materials. Production order can therefore affect which goods reach the Market.
+Foreign coins cannot directly pay for local purchases. Exchange them at a Bank first.
 
-***
+Purchases use coins carried in your wallet. Money in a checking account must be withdrawn before spending.
 
-# Regional Trade
+Sales pay out in the destination settlement's currency, regardless of the seller's ancestry or original home.
 
-Each settlement has its own economy based on:
+See [Banks](Banks) for currency exchange and checking accounts.
 
-- Natural resources
-- Available professions
-- Production output
-- Local supply and demand
-- Available currency
+---
 
-Because settlements produce different goods and have different needs, prices vary between locations.
+## Market Pricing
 
-The player can buy or gather goods where they are abundant and transport them to settlements where they are more valuable.
+Prices are determined by the settlement economy.
 
-For example, a mining settlement may offer pickaxes but pay little for ore. Selling that ore elsewhere may earn more, at the cost of travel time, supplies, and carrying weight.
+An item's current price reflects its base value and local supply and demand.
 
-A profitable trade also requires the destination settlement to have enough currency to purchase the goods.
+Base value is a starting point rather than a guaranteed trading price.
+
+### Supply
+
+Supply reflects the quantity available in the settlement.
+
+Abundant goods tend to become less valuable, while scarce goods can become more valuable.
+
+Buying removes goods from local stock. Selling adds goods to it. Prices can change as trading and production alter the economy.
+
+### Demand
+
+Production chains create demand for ingredients.
+
+For example:
+
+- Smelters need ore and coal.
+- Blacksmiths need metal bars, coal, and wood.
+- Cartographers need parchment and ink.
+
+Shortages can prevent production and make required materials more valuable.
+
+---
+
+## Item Availability
+
+Market stock depends on starting supplies, NPC activity, and goods sold by characters.
+
+Having residents with a particular profession does not guarantee that their products will be available.
+
+Workers may lack:
+
+- Suitable regional resources
+- Required materials or tools
+- Enough money to purchase ingredients
+
+Workers can also consume supplies to satisfy their own needs.
+
+### Production Chains
+
+Different professions supply and consume related goods.
+
+| Profession | Example Market Activity |
+| --- | --- |
+| Hunter | Sells animal carcasses |
+| Butcher | Buys carcasses and sells meat and hides |
+| Tanner | Buys hides and sells leather |
+| Miner | Sells ore |
+| Smelter | Buys ore and coal and sells bars |
+| Blacksmith | Buys bars, coal, and wood and sells pickaxes |
+| Paper Maker | Buys hides and sells parchment |
+| Cartographer | Buys parchment and ink and sells maps |
+| Water Collector | Sells water |
+| Forager | Sells local fruit |
+
+Professions can compete for the same ingredients. A hide purchased for tanning is no longer available to a paper maker.
+
+---
+
+## Regional Trade
+
+Each settlement has its own stock and economy.
+
+Differences in regional resources, residents, production, and consumption create opportunities to trade between towns.
+
+A typical trading journey involves:
+
+1. Finding inexpensive goods in one settlement.
+2. Purchasing a manageable quantity.
+3. Carrying them to another settlement.
+4. Selling them where the current price is higher.
+
+Profit is not guaranteed. Prices can change, travel consumes time and supplies, and carried goods increase encumbrance.
+
+Payment is received in the destination's currency, so consider exchange fees when planning a return journey.
+
+See [Exploration & Maps](Exploration-&-Maps) and [Skills & Encumbrance](Skills-&-Encumbrance) for travel considerations.
