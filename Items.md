@@ -1,201 +1,237 @@
-# Overview
+# Items
 
-Items represent objects that can be produced, gathered, consumed, traded, or used by the player in _Adventure_.
-
-Items are stored in character inventories, settlement inventories, or on the ground. Coins are stored in wallets.
+Items are objects that characters can gather, produce, consume, trade, carry, or equip.
 
 Most resources stack by item type. Unique objects, such as maps, have individual properties.
 
-***
+Characters store ordinary items in their inventories and coins in their wallets.
 
-# Item Properties
+---
 
-## Value
+## Viewing Items
 
-An item's base value provides a starting point for Market pricing. Actual prices change through supply and demand, so the same item can have different prices in different settlements.
+Open the Character Sheet with **@**, then select **Inventory**.
 
-Coins have a base value of 1. Their purchasing power depends on prices in the settlement where they are spent.
+- **Items** lists carried items.
+- **Wallet** lists carried currencies.
 
-***
+Select an item to view its quantity, base value, description, and available actions.
 
-## Weight
+Consumable items also display their effects on the current character's needs.
 
-Items have weight that contributes to character encumbrance.
+---
 
-Maximum carrying capacity depends on Strength. Exceeding this capacity slows overworld travel.
+## Item Properties
 
-***
+### Value
 
-## Reagents
+An item's base value provides a starting point for Market pricing.
 
-Reagents define the materials consumed when producing an item.
+Actual prices change with the settlement economy, so the same item can have different prices in different towns.
 
-| Product | Reagents |
-| --- | --- |
-| Animal Leather | Animal Hide |
-| Coal | Wood |
-| Ink | Coal |
-| Metal Bar | Matching Ore, Coal |
-| Metal Coin | Matching Bar, Coal |
-| Metal Pickaxe | Matching Bar, Coal, Wood |
-| Fruit Wine | Matching Fruit |
+Coins have a base value of 1 for local transactions. Currency exchange uses the relative values of their constituent metals.
 
-Settlement professions use available materials to produce goods. Missing ingredients can prevent production and increase demand for those ingredients.
+### Weight
 
-***
+Carried items and coins contribute to encumbrance.
 
-## Need Values
+Strength determines carrying capacity. Carrying too much slows movement, while extreme over-encumbrance can prevent movement.
 
-Consumable items can restore character needs. Their effects depend on the character's dietary profile, which is generated from ancestry.
+Equipping an item does not remove its weight.
 
-Characters may differ in which items satisfy their needs. A food that sustains one character may not sustain another.
+See [Skills & Encumbrance](Skills-&-Encumbrance) for more information.
 
-Examples of need associations include:
+### Categories
 
-| Item | Need |
-| --- | --- |
-| Fruit | Hunger |
-| Animal Meat | Hunger |
-| Water | Thirst |
-| Wine | Alcohol |
-
-***
-
-## Categories
-
-Items can belong to multiple categories. These categories are used to filter the Market's Buy and Sell lists.
+Items can belong to multiple categories, which filter the Market's Buy and Sell lists.
 
 For example, a pickaxe can belong to both **Tools** and **Pickaxes**.
 
 Items without categories remain visible under **All**.
 
-***
+### Need Effects
 
-## Actions
+Consumable effects depend on the character's dietary profile, which is determined by ancestry.
 
-Available actions depend on the item.
+An item that sustains one character may not sustain another. Some items can also reduce a need rather than restore it.
 
-| Action | Purpose |
-| --- | --- |
-| Consume | Consume a compatible item to restore needs |
-| Drop | Place an item on the ground |
-| Use | Access an item's functionality, such as reading a map |
+Check the effects shown in the item's information window before consuming unfamiliar supplies.
 
-Some items enable activities through their presence in the player's inventory. A pickaxe, for example, is required to mine at a Mine building.
+---
 
-***
+## Consuming Items
 
-# Item Groups
+Select a compatible item in the inventory and choose **Consume**.
 
-## Raw Materials
+Consumption removes one item and applies its need effects. Needs cannot increase beyond their maximum values.
 
-Resources obtained through gathering professions or player activities.
+The player also automatically consumes suitable carried supplies during hourly need updates when a need reaches the automatic-consumption threshold.
 
-Examples:
+Food and drink carried as crafting ingredients can therefore be consumed to satisfy needs.
 
-- Animal Corpse
+See [Needs](Needs) for more information.
+
+---
+
+## Dropping and Picking Up Items
+
+Items can currently be dropped while inside a town's local map.
+
+Choose **Drop** from the item's information window. For stacks, choose how many to drop.
+
+Dropped items remain at the character's local tile. Ground items are shown with an **\*** marker.
+
+Stand on the tile and press **g** to open the pickup window.
+
+Dropping items is currently unavailable on the overworld and in wilderness local maps.
+
+---
+
+## Held Equipment
+
+The item information window includes a **Held Equipment** section for inventory items.
+
+Available controls include:
+
+- **Auto-equip** to let the game choose a hand
+- **Equip** to place an item in a selected free hand
+- **Unequip** to stop holding an item
+
+Equipped copies remain part of the carried inventory. The window shows how many copies are unequipped and which hands hold equipped copies.
+
+Items with durability display their current and maximum durability. Broken items cannot be equipped.
+
+---
+
+## Item Groups
+
+### Raw Materials
+
+Resources obtained through gathering, hunting, mining, or trade.
+
+Examples include:
+
+- Animal carcasses
 - Wood
 - Ore
 - Water
 - Fruit
 
-Fruit availability depends on the region's biome. Players with a pickaxe can collect ore at Mine buildings.
+Regional resources and biome conditions affect what can be gathered.
 
-***
+### Processed Materials
 
-## Processed Materials
+Materials produced by transforming other resources.
 
-Items produced by transforming other resources.
+Examples include:
 
-Examples:
-
-- Animal Hide
-- Animal Leather
+- Animal hides
+- Animal leather
 - Coal
 - Ink
 - Parchment
-- Metal Bars
+- Metal bars
 
-These materials support further production chains, including cartography, coin minting, and toolmaking.
+These support further production chains, including cartography, toolmaking, and coin minting.
 
-***
+### Consumables
 
-## Consumables
+Items that can satisfy needs, depending on dietary compatibility.
 
-Items that can satisfy character needs, depending on dietary compatibility.
-
-Examples:
+Examples include:
 
 - Fruit
-- Animal Meat
+- Animal meat
 - Water
 - Wine
 
-Individual fruit varieties have corresponding wine varieties generated by the game.
+The game generates fruit-specific wine varieties.
 
-***
+### Tools
 
-## Tools
+Tools support activities such as mining.
 
-Tools enable player activities.
+Metal-specific pickaxes are generated from the game's metal definitions. Blacksmiths can produce them through crafting.
 
-### Pickaxes
+### Maps
 
-Blacksmiths produce metal-specific pickaxes, such as Gold Pickaxes and Platinum Pickaxes.
+Maps are individual objects containing:
 
-The player must carry a pickaxe to mine at a Mine building. Mining sessions can be selected from 1–24 hours, and collected ore is placed directly into the player's inventory.
+- A destination name
+- Recorded overworld coordinates
+- A Cartography level
+- A creator, when provided
 
-Mining success chance averages regional mineral abundance and the player's Mining skill.
+Read the recorded coordinates in the map's description.
 
-***
+Coordinates may be inaccurate. A map provides information rather than automatic travel or guaranteed discovery.
 
-## Maps
+See [Exploration & Maps](Exploration-&-Maps) for details.
 
-Maps are unique objects containing information about a location.
-
-Each map has its own destination, recorded coordinates, cartography level, and optional creator.
-
-Recorded coordinates may be inaccurate, so a map does not guarantee the destination's exact position.
-
-***
-
-## Currency
+### Currency
 
 Coins are used for purchases, banking, and currency exchange.
 
-Examples:
+Each settlement uses a designated currency. Characters can carry multiple currencies in their wallets, but local purchases require the settlement's currency.
 
-- Gold Coins
-- Platinum Coins
+Carried coins contribute to encumbrance.
 
-Civilizations use designated currencies. Characters store coins in wallets, and carried coins contribute to encumbrance.
+See [Banks](Banks) for exchange and checking-account information.
 
-***
+---
 
-# Metal Items
+## Crafting Materials
 
-Metals are defined through JSON data containing a name and base value.
+Crafting reactions define the ingredients consumed and products created.
 
-```json
-{
-	"gold": {
-		"name": "Gold",
-		"base_value": 10
-	},
-	"platinum": {
-		"name": "Platinum",
-		"base_value": 20
-	}
-}
-```
+Examples of production chains include:
 
-The game generates a bar, coin, and pickaxe for each metal.
+| Process | Materials | Products |
+| --- | --- | --- |
+| Butchering | Animal carcass | Matching hides and meat |
+| Tanning | Animal hide | Matching leather |
+| Paper making | Animal hide | Matching parchment |
+| Wood burning | Wood | Coal |
+| Ink making | Coal | Ink |
+| Smelting | Matching ore and coal | Metal bars |
+| Coin minting | Matching bars and coal | Coins |
+| Blacksmithing | Matching bars, coal, and wood | Metal pickaxes |
+| Brewing fruit wine | Matching fruit and water | Fruit wine |
+| Cartography | Parchment and ink | Map |
 
-| Metal | Generated Items |
+Exact quantities depend on the reaction.
+
+Both players and NPCs use materials from their inventories. Missing ingredients can prevent production, while purchasing supplies depends on availability and affordability.
+
+---
+
+## Generated Item Variants
+
+### Animal Products
+
+Animal definitions generate species-specific:
+
+- Carcasses
+- Hides
+- Meat
+- Leather
+- Parchment
+
+Butchering yields depend on the animal's configured hide and meat quantities.
+
+### Metal Products
+
+Each metal generates matching bars, coins, and pickaxes.
+
+| Metal | Example Products |
 | --- | --- |
 | Gold | Gold Bar, Gold Coin, Gold Pickaxe |
 | Platinum | Platinum Bar, Platinum Coin, Platinum Pickaxe |
 
-Bars use the metal's base value. Pickaxes use twice that value, while coins have a base value of 1.
+Bars use the metal's configured base value. Pickaxes use twice that value, while coins have a base value of 1.
 
-Smelting recipes reference a matching ore ID, such as `gold_ore`, which must exist in the ore definitions.
+### Fruit Products
+
+Fruit definitions generate corresponding fruit items and wine varieties.
+
+Brewing reactions use the matching fruit and water.
