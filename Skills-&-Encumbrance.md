@@ -1,31 +1,101 @@
 # Skills & Encumbrance
 
-Skills improve through supported player activities. Encumbrance measures carried weight and affects overworld travel when the player exceeds their carrying capacity.
+Skills affect gathering, crafting, movement, and carrying capacity.
 
-Progression is still under development. This page describes the current implementation rather than a finalized balance.
+Encumbrance measures carried weight. Exceeding carrying capacity increases overworld travel time.
 
-***
+---
 
-# Skills
+## Skill Values
 
-Characters track a level, current XP, and XP requirement for each skill.
+Each skill tracks:
 
-Skills initialize at level 1 with 0 XP and require 200 XP to reach level 2.
+- **Level:** Current proficiency
+- **XP:** Progress toward the next level
+- **XP Requirement:** XP needed to gain a level
+- **Potential:** Maximum XP awarded by a standard skill-training action
 
-Excess XP carries over after leveling. At each new level, the next XP requirement becomes:
+Skills normally initialize at level 1 with 0 XP and require 200 XP to reach level 2.
+
+Starting roles, experience selections, NPC professions, and handedness can change initial skill levels.
+
+---
+
+## Skill Potential
+
+Potential controls how quickly a skill can improve. It does not directly determine success chance or impose a maximum skill level.
+
+Player skill potentials are selected during character creation. NPC potentials are randomized.
+
+For a standard training action, XP is randomly selected from **1 to the skill's potential**.
+
+| Potential | Standard XP Range |
+| --- | --- |
+| 1 | 1 |
+| 25 | 1–25 |
+| 50 | 1–50 |
+| 100 | 1–100 |
+
+Activity modifiers can reduce the maximum gain. The current calculation caps gains at the skill's potential, so modifiers above 1 do not increase that cap.
+
+---
+
+## Leveling
+
+When accumulated XP reaches the requirement, the skill gains a level.
+
+Excess XP carries over. After leveling, the next requirement becomes:
 
 ```text
 XP Required = (Current Level + 1) × 100
 ```
 
-***
+For example:
+
+| Current Level | XP Required for Next Level |
+| --- | --- |
+| 1 | 200 |
+| 2 | 300 |
+| 10 | 1,100 |
+| 50 | 5,100 |
+
+Higher levels require more XP. The XP gain range is based on potential rather than decreasing automatically with level.
+
+---
+
+## Current Skills
+
+| Skill | Main Use |
+| --- | --- |
+| Blacksmithing | Crafting metal tools |
+| Brewing | Producing drinks |
+| Butchering | Processing animal carcasses |
+| Cartography | Recording accurate map coordinates |
+| Coinsmithing | Minting coins |
+| Foraging | Gathering compatible local fruit |
+| Hunting | Obtaining animal carcasses |
+| Ink Making | Producing ink |
+| Left Hand | Proficiency with the left hand |
+| Mining | Gathering ore |
+| Paper Making | Producing parchment |
+| Right Hand | Proficiency with the right hand |
+| Smelting | Producing metal bars |
+| Strength | Carrying capacity |
+| Speed | Overworld movement time |
+| Tanning | Producing leather |
+| Wood Burning | Producing coal |
+| Wood Cutting | Gathering wood |
+
+Skill effects and XP awards depend on the activity. Simplified offscreen routines can differ from local routines.
+
+---
 
 ## Strength
 
-Strength determines maximum carrying capacity.
+Strength determines carrying capacity.
 
 ```text
-Maximum Encumbrance = 99 + Strength Level
+Carrying Capacity = 99 + Strength Level
 ```
 
 | Strength Level | Carrying Capacity |
@@ -35,78 +105,60 @@ Maximum Encumbrance = 99 + Strength Level
 | 50 | 149 |
 | 100 | 199 |
 
-Movement training awards Strength XP when carried weight exceeds carrying capacity.
+Gaining a Strength level immediately recalculates carrying capacity.
 
-The amount carried above capacity increases the XP modifier.
+Movement training awards Strength XP when carried weight exceeds capacity.
 
-***
+---
 
 ## Speed
 
 Speed reduces the time required for overworld movement.
 
-Successful movement awards Speed XP when the character is not over-encumbered.
-
-The Speed modifier is:
-
 ```text
 Speed Modifier = 1 + (Speed Level − 1) / 100
 ```
 
-Higher Speed reduces travel time before encumbrance penalties are applied.
+Successful movement trains Speed when the character is at or below carrying capacity.
 
 Local movement currently takes one tick regardless of Speed.
 
-***
+---
 
-## Mining
+## Hand Skills
 
-Mining improves the chance of collecting ore at Mine buildings.
+Left Hand and Right Hand track proficiency separately.
 
-Each completed mining interval grants Mining XP, even when no ore is found.
+Handedness affects their starting levels and automatic hand selection.
 
-Success chance averages regional mineral abundance and Mining level:
+Activities can use the skill associated with the hand holding a tool. Mining, for example, combines Mining skill, regional mineral abundance, and the working hand's skill.
 
-```python
-mining_chance = min(100, (mineral + mining_level) / 2)
-```
+Mining attempts award XP to both Mining and the hand skill used.
 
-A pickaxe is required to mine.
+See [Mining](Mining) for the full calculation.
 
-***
+---
 
-## Brewing
+## Profession Skills
 
-Brewing is registered as a character skill.
+Gathering and crafting activities use relevant profession skills.
 
-Settlement Brewers produce wine through the background economy. Their production does not train the player's Brewing skill.
+Examples include:
 
-***
+- Hunting improves the chance of obtaining a carcass.
+- Wood Cutting improves wood-gathering success.
+- Cartography determines a map's coordinate-accuracy chance.
+- Crafting skills affect success in their associated reactions.
 
-# XP Gains
+Individual NPCs use their own skills when performing work.
 
-XP gains are randomized.
+Abstract settlement production is separate from individual character training.
 
-Before activity modifiers, the maximum possible gain is:
+See [Professions](Professions) and [Cartographers](Cartographers).
 
-```text
-Maximum XP Gain = max(1, 101 − Current Level)
-```
+---
 
-The game applies the activity modifier, rounds the maximum to a whole number, and awards a random amount between 1 and that maximum.
-
-Consequently:
-
-- Early levels can receive larger XP gains.
-- Higher levels generally receive smaller gains.
-- Overworld movement receives a modifier based on local map size.
-- Over-encumbrance increases the Strength training modifier.
-
-These rules can produce uneven progression between activities and are subject to revision.
-
-***
-
-# Encumbrance
+## Encumbrance
 
 Encumbrance includes:
 
@@ -115,15 +167,17 @@ Encumbrance includes:
 
 The total is rounded to one decimal place.
 
+Held equipment remains part of the inventory and still contributes weight.
+
 Coins stored in checking accounts do not count as carried weight.
 
-***
+---
 
 ## Exceeding Carrying Capacity
 
-The player can carry more than their maximum capacity.
+Characters can carry more than their capacity.
 
-Exceeding capacity applies an overworld travel penalty:
+Excess weight applies an overworld travel-time multiplier:
 
 ```text
 Encumbrance Modifier = Carried Weight / Carrying Capacity
@@ -131,29 +185,28 @@ Encumbrance Modifier = Carried Weight / Carrying Capacity
 
 At or below capacity, the modifier is 1.
 
-For example, carrying 150 weight with a capacity of 100 applies a 1.5× travel-time multiplier.
+For example, carrying 150 weight with a capacity of 100 applies a **1.5×** travel-time multiplier.
 
 Local movement remains one tick.
 
-***
+---
 
 ## Overworld Travel Time
 
 Overworld movement combines local map size, Speed, and encumbrance:
 
 ```text
-Travel Ticks = round(
-	Local Map Size / Speed Modifier × Encumbrance Modifier
+Travel Ticks = max(
+    1,
+    round(Local Map Size / Speed Modifier × Encumbrance Modifier)
 )
 ```
 
-The result cannot be less than one tick.
-
 Higher Speed reduces travel time. Excess weight increases it.
 
-Longer journeys also advance character needs, so heavy loads can increase the supplies required to reach a destination.
+Longer travel also advances needs and world activity, so heavy loads can increase the supplies required for a journey.
 
-***
+---
 
 ## Movement Training
 
@@ -161,22 +214,38 @@ Movement trains different skills depending on carried weight:
 
 | Condition | Skill Trained |
 | --- | --- |
-| Over carrying capacity | Strength |
+| Above carrying capacity | Strength |
 | At or below capacity, with successful movement | Speed |
 
-The current implementation does not award both skills from the same movement training call.
+The same movement-training call does not award both skills.
 
-Strength training checks encumbrance before checking whether movement succeeded, so an unsuccessful movement attempt can still grant Strength XP while overloaded.
+The current Strength-training check occurs before the movement-success check. An unsuccessful movement attempt can therefore still award Strength XP while overloaded.
 
-***
+Although movement passes activity modifiers into training, XP gains remain capped by the skill's potential.
+
+---
 
 ## Managing Weight
 
-Players can reduce carried weight by:
+Ways to reduce carried weight include:
 
-- Selling items
-- Dropping items
+- Selling goods at Markets
+- Dropping items while in town
 - Consuming supplies
+- Using materials in crafting
 - Depositing coins into a checking account
 
-Mining adds collected ore directly to the inventory and does not automatically stop when carrying capacity is exceeded.
+Mining adds ore directly to inventory and does not automatically stop when carrying capacity is exceeded.
+
+Plan journeys around both supplies and the weight of goods you expect to collect.
+
+---
+
+## Related Pages
+
+- [Character Creation](Character-Creation)
+- [Items](Items)
+- [Mining](Mining)
+- [Professions](Professions)
+- [Banks](Banks)
+- [Exploration & Maps](Exploration-&-Maps)
