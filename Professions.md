@@ -1,109 +1,262 @@
-# Overview
+# Professions
 
-Professions represent the workforce of a settlement. Each settlement contains workers assigned to different professions. Worker counts depend on the settlement's civilization and its configured profession ranges.
+Professions define how NPCs gather resources, manufacture goods, and earn money.
 
-During each production cycle, professions attempt to produce items. Some gather resources directly from the environment, while others consume ingredients to create products.
+Settlements have profession distributions based on their civilization's configuration. Individual NPCs receive professions, relevant skills, and starting supplies when generated.
 
-Professions supply the local Market with goods and support the settlement's economy.
+Profession activity supplies local Markets and connects gathering with manufacturing.
 
-***
+---
 
-# Production Cycles
+## NPC Work
 
-Settlement production runs at midnight. Production also runs during world generation to establish initial inventories.
+NPCs work during their assigned shifts, provided other priorities do not take precedence.
 
-For each profession, the number of active workers is randomly selected between one and its assigned worker count. Professions with no workers do not produce anything.
+Their AI prioritizes survival and migration before work.
 
-Gathering output depends on regional resources. Manufacturing depends on available ingredients.
+A profession does not guarantee a successful career. Workers can lack resources, ingredients, tools, customers, or enough local currency to purchase supplies.
 
-Having workers in a profession does not guarantee that its products will be available.
+### Work Shifts
 
-***
+| Shift | Working Hours |
+| --- | --- |
+| 1st Shift | 6:00 AM–2:00 PM |
+| 2nd Shift | 2:00 PM–10:00 PM |
+| 3rd Shift | 10:00 PM–6:00 AM |
 
-# Profession List
+### Local Work
 
-## Resource Gathering
+When the player is in a town, NPCs perform detailed work routines.
 
-| Profession | Produces | Regional Resource |
+Depending on their profession, they may:
+
+- Travel to a workplace
+- Gather resources
+- Craft products
+- Travel to a Market
+- Sell finished goods
+- Buy replacement materials or tools
+
+Movement and building interactions occur on the local map.
+
+### Offscreen Work
+
+Each game hour, the offscreen AI selects one living NPC from each inactive settlement.
+
+The selected NPC's needs update first. If survival or migration does not take priority, an NPC whose work shift is active can perform a simplified profession action.
+
+Offscreen work resolves results without simulating each movement step.
+
+Not every worker acts every hour.
+
+---
+
+## Gathering Professions
+
+| Profession | Main Product | Main Requirements |
 | --- | --- | --- |
-| Hunter | Animal Corpse | Fauna |
-| Miner | Ore | Mineral |
-| Tree Cutter | Wood | Trees |
-| Water Collector | Water | Water |
-| Forager | Biome-compatible Fruit, Water | Flora, Water |
+| Hunter | Animal carcasses | Regional fauna and biome-compatible animals |
+| Miner | Ore | Mine building and usable pickaxe |
+| Tree Cutter | Wood | Regional trees |
+| Water Collector | Water | Regional water |
+| Forager | Fruit | Regional flora and biome-compatible fruit |
 
-Foragers gather fruit varieties compatible with the region's biome.
+### Hunter
 
-***
+Hunters obtain carcasses from animal species available in the settlement's biome.
 
-## Manufacturing
+Success depends on regional fauna abundance and Hunting skill.
 
-| Profession | Produces | Ingredients |
+Carried carcasses can be sold at Markets, supplying Butchers with materials.
+
+### Miner
+
+Miners gather ore at Mine buildings and sell it at Markets.
+
+Mining requires a usable equipped pickaxe. Success depends on mineral abundance, Mining skill, and the skill of the hand holding the tool.
+
+Pickaxes lose durability through use. Miners can attempt to purchase replacements when available and affordable.
+
+See [Mining](Mining).
+
+### Tree Cutter
+
+Tree Cutters gather Wood using regional tree abundance and Wood Cutting skill.
+
+They sell carried Wood at Markets.
+
+### Water Collector
+
+Water Collectors gather Water using regional water abundance and sell it at Markets.
+
+Water supports compatible characters' needs and brewing reactions.
+
+### Forager
+
+Foragers gather fruit varieties supported by the region's biome and sell them at Markets.
+
+Foragers gather fruit rather than water. Water collection is handled by Water Collectors.
+
+See [Natural Resources](Natural-Resources) for gathering conditions.
+
+---
+
+## Manufacturing Professions
+
+| Profession | Products | Main Ingredients |
 | --- | --- | --- |
-| Butcher | Animal Meat and Animal Hide | Animal Corpse |
-| Tanner | Animal Leather | Animal Hide |
+| Butcher | Species-specific meat and hides | Matching carcasses |
+| Tanner | Species-specific leather | Matching hides |
+| Paper Maker | Species-specific parchment | Matching hides |
 | Wood Burner | Coal | Wood |
-| Smelter | Metal Bars | Matching Ore, Coal |
-| Blacksmith | Metal Pickaxes | Matching Bar, Coal, Wood |
-| Paper Maker | Parchment | Parchment, Ink Maker | Ink | Coal |
-| Brewer | Fruit Wines | Matching Fruit |
+| Ink Maker | Ink | Coal |
+| Brewer | Fruit wines | Matching fruit and water |
+| Smelter | Metal bars | Matching ore and coal |
+| Blacksmith | Metal pickaxes | Matching bars, coal, and wood |
+| Coinsmith | Coins | Matching bars and coal |
 
-Butchers produce both meat and hide from each processed corpse.
+Exact ingredient and product quantities depend on the crafting reaction.
 
-Brewing recipes are generated from the loaded fruit varieties. Metal bars and pickaxes are generated from metal definitions.
+### Butcher
 
-***
+Butchers process carcasses into matching meat and hides.
 
-## Services
+The animal definition determines the quantities produced.
 
-| Profession | Produces | Ingredients |
-| --- | --- | --- |
-| Cartographer | Maps | Parchment, Ink |
-| Coinsmith | Settlement Currency | Matching Bar, Coal |
+### Tanner
 
-Cartographers create individual maps with a destination and cartography level. Recorded coordinates may be inaccurate.
+Tanners turn animal hides into matching leather.
 
-Coinsmiths produce the currency used by their settlement. Minted coins enter the settlement's wallet rather than its Market inventory.
+### Paper Maker
 
-***
+Paper Makers turn animal hides into species-specific parchment.
 
-# Ingredients and Demand
+Parchment supports map production.
 
-Manufacturing professions require sufficient ingredients before production can succeed.
+### Wood Burner
 
-Successful production consumes ingredients and adds the resulting goods to the settlement's inventory.
+Wood Burners turn Wood into Coal.
 
-Missing ingredients prevent production and increase demand for those materials.
+Coal supplies several other manufacturing professions.
 
-Professions that randomly select a product may attempt a recipe whose ingredients are unavailable, even when another recipe could be completed.
+### Ink Maker
 
-***
+Ink Makers use Coal to produce Ink.
 
-# Production Order
+Ink is used by Cartographers.
+
+### Brewer
+
+Brewers combine fruit and Water to produce matching wine varieties.
+
+Their supplies can also satisfy their own needs when compatible, potentially reducing the ingredients available for production.
+
+### Smelter
+
+Smelters combine matching Ore and Coal to produce metal Bars.
+
+Bars supply Coinsmiths and Blacksmiths.
+
+### Blacksmith
+
+Blacksmiths combine metal Bars, Coal, and Wood to produce metal-specific Pickaxes.
+
+Their products support player and NPC mining.
+
+### Coinsmith
+
+Coinsmiths use metal Bars and Coal to mint Coins.
+
+Successfully minted coins enter the worker's wallet rather than being sold as ordinary inventory goods.
+
+---
+
+## Cartographers
+
+Cartographers create maps using Parchment, Ink, and knowledge of locations.
+
+See the dedicated [Cartographers](Cartographers) page for their work routines, location knowledge, map accuracy, and pricing.
+
+---
+
+## Skills and Starting Supplies
+
+NPC professions define relevant starting skills and supplies.
+
+Workers receive randomized profession skill levels and individual skill potentials.
+
+Starting supplies can include randomized item variants, such as species-specific materials or metal-specific tools.
+
+Some professions also receive recipe selections based on their skill levels.
+
+Workers can improve relevant skills through their activities. Success and XP rules depend on the activity.
+
+---
+
+## Trade and Earnings
+
+Workers sell goods through the settlement's Market and receive its local currency.
+
+Markets have unlimited transaction funding, so sales do not depend on the settlement treasury.
+
+Purchasing materials still requires:
+
+- Available Market stock
+- Enough local currency in the worker's wallet
+
+NPCs can exchange foreign currency at a local Bank when their AI selects an eligible exchange goal.
+
+Income depends on successful work, available supplies, and current prices. Workers are not guaranteed enough money to support themselves.
+
+---
+
+## Settlement Production
+
+Alongside individual NPC work, settlements retain an abstract production system.
+
+The daily update runs settlement production at midnight.
+
+For each profession with assigned workers, the production routine selects an active worker count between one and the configured worker count.
+
+Gathering output depends on regional resources. Manufacturing consumes materials from settlement stock and adds products to it.
+
+This settlement-level production is separate from individual NPC inventories, work shifts, and earnings.
+
+### Production Order
 
 Professions run sequentially in their registered order.
 
-Items produced earlier in a cycle can be used by professions that run later in the same cycle.
+Materials produced earlier can be used by later professions in the same cycle.
 
-Professions can also compete for ingredients. For example:
+Several professions compete for ingredients:
 
-- Wood Burners consume Wood to produce Coal.
-- Smelters consume Ore and Coal to produce Bars.
-- Coinsmiths consume Bars and Coal to produce Currency.
-- Blacksmiths consume Bars, Coal, and Wood to produce Pickaxes.
-- Ink Makers consume Coal to produce Ink.
+- Wood Burners consume Wood to make Coal.
+- Smelters consume Ore and Coal to make Bars.
+- Coinsmiths consume Bars and Coal to make Coins.
+- Blacksmiths consume Bars, Coal, and Wood to make Pickaxes.
+- Ink Makers consume Coal to make Ink.
 
-Production order can therefore affect which goods are available in the Market.
+Production order and ingredient availability can affect which goods reach the Market.
 
-***
+---
 
-# Civilization Preferences
+## Civilization Differences
 
-Different civilizations have different distributions of professions. This affects the goods their settlements are likely to produce.
+Civilizations use configured profession distributions.
 
-For example:
+These distributions influence which workers and industries are common in their settlements.
 
-- Humans have a more balanced distribution of professions.
-- Dwarves place greater emphasis on mining, smelting, coin production, brewing, and blacksmithing.
+Actual output also depends on regional resources, worker skills, supplies, and competing uses for materials.
 
-Actual output also depends on regional resources, available ingredients, and the number of active workers.
+Migration can bring workers from other ancestries into a settlement.
+
+---
+
+## Related Pages
+
+- [Cartographers](Cartographers)
+- [Mining](Mining)
+- [Natural Resources](Natural-Resources)
+- [Market](Market)
+- [Needs](Needs)
+- [Items](Items)
