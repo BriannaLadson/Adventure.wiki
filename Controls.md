@@ -1,6 +1,6 @@
 # Controls
 
-Adventure can be played using either the **arrow keys** or the **numeric keypad** for movement.
+Adventure supports movement using the **arrow keys** or **number keys**. If using the numeric keypad, enable **Num Lock**.
 
 ---
 
@@ -15,7 +15,7 @@ Adventure can be played using either the **arrow keys** or the **numeric keypad*
 | ← | Move West |
 | → | Move East |
 
-### Numeric Keypad
+### Number Keys
 
 | Key | Action |
 |------|--------|
@@ -23,13 +23,21 @@ Adventure can be played using either the **arrow keys** or the **numeric keypad*
 | 8 | Move North |
 | 9 | Move Northeast |
 | 4 | Move West |
-| 5 | Enter Building / Interact |
+| 5 | Enter the local map |
 | 6 | Move East |
 | 1 | Move Southwest |
 | 2 | Move South |
 | 3 | Move Southeast |
 
-When standing on the entrance of an open building, **5** automatically enters the building.
+### Entering and Leaving Local Maps
+
+Press **5** on the overworld to enter the town or wilderness map at your current tile.
+
+To return to the overworld, walk beyond the edge of the local map.
+
+### Building Interactions
+
+In towns, stepping onto a building’s entrance opens its interaction window.
 
 ---
 
@@ -37,13 +45,20 @@ When standing on the entrance of an open building, **5** automatically enters th
 
 | Key | Action |
 |------|--------|
-| G | Pick Up Items |
+| . | Wait one turn without moving |
+| g | Pick up items |
 | @ | Open Character Sheet |
 | Esc | Open Game Menu |
 
-### Pick Up Items
+### Waiting
 
-If one or more items are present on the player's current tile (denoted by *), pressing **G** opens the inventory transfer interface, allowing items to be moved between the ground and the player's inventory.
+Press **.** to advance one turn without moving. Time advances and NPC AI updates.
+
+### Picking Up Items
+
+Items dropped on a town tile are marked by `*`.
+
+Stand on that tile and press **g** to open the inventory transfer interface. You can transfer items between the ground and your inventory.
 
 ---
 
