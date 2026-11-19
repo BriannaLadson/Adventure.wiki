@@ -14,6 +14,7 @@ Adventure is a sandbox RPG simulation focused on exploration, professions, organ
 
 * [Banks](https://github.com/BriannaLadson/Adventure/wiki/Banks)
 * [Character Creation](https://github.com/BriannaLadson/Adventure/wiki/Character-Creation)
+* [Crafting](https://github.com/BriannaLadson/Adventure/wiki/Crafting)
 * [Exploration & Maps](https://github.com/BriannaLadson/Adventure/wiki/Exploration-&-Maps)
 * [Items](https://github.com/BriannaLadson/Adventure/wiki/Items)
 * [Market](https://github.com/BriannaLadson/Adventure/wiki/Market)
