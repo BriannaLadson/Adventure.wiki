@@ -20,6 +20,7 @@ Adventure is a sandbox RPG simulation focused on exploration, professions, organ
 * [Mining](https://github.com/BriannaLadson/Adventure/wiki/Mining)
 * [Natural Resources](https://github.com/BriannaLadson/Adventure/wiki/Natural-Resources)
 * [Needs](https://github.com/BriannaLadson/Adventure/wiki/Needs)
+* [NPCs & AI](https://github.com/BriannaLadson/Adventure/wiki/NPCs-&-AI)
 * [Professions](https://github.com/BriannaLadson/Adventure/wiki/Professions)
   - [Cartographers](https://github.com/BriannaLadson/Adventure/wiki/Cartographers)
 * [Skills & Encumbrance](https://github.com/BriannaLadson/Adventure/wiki/Skills-&-Encumbrance)
