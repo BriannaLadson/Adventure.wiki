@@ -1,22 +1,31 @@
 # Character Creation
 
-Character creation takes place after world generation.
+Create a character after generating a world. You can also create a new character in the same world after your previous character dies.
 
-The screen contains three tabs:
+Character creation contains four tabs:
 
 | Tab | Settings |
-| --- | --- |
-| Identity | Race |
+|---|---|
+| Identity | Name, race, handedness, role, and starting experience |
+| Potential | Individual skill potentials and presets |
 | Items | Starting currency and amount |
 | Start | Starting location |
 
-Select **Continue** to create the character and begin playing.
+Select **Continue** to create your character and begin playing.
 
-***
+---
 
-# Identity
+## Identity
 
-## Race
+### Name
+
+Enter a first, middle, and last name.
+
+You can also select a loaded naming system and use the generation button beside each name field. Generated names can be edited manually.
+
+The selected naming system is independent of your character’s race.
+
+### Race and Ancestry
 
 Choose from the loaded race definitions.
 
@@ -24,109 +33,144 @@ The standard races are:
 
 - Human
 - Dwarf
+- Elf
+- Goblin
 
-The selected race determines the character's ancestry, which supplies need definitions and dietary compatibility.
+Your character begins with **100% ancestry** from the selected race. Ancestry determines body generation, need definitions, and dietary compatibility.
 
-Race selection does not restrict the starting currency or starting location.
+The character system supports mixed ancestry, but the creation screen currently selects one race.
 
-***
+Race does not restrict your starting role, currency, or settlement.
 
-## Ancestry
+### Handedness
 
-The player begins with **100% ancestry** from the selected race.
+Choose one of three handedness traits:
 
-The underlying character system supports mixed ancestry, but the current creation screen does not provide controls for selecting ancestry ratios.
+- Right-Handed
+- Left-Handed
+- Ambidextrous
 
-Ancestry percentages can be viewed in the Character Sheet's Identity tab.
+Handedness sets the character’s initial Left Hand and Right Hand skill levels.
 
-***
+### Starting Role
 
-## Needs and Diet
+A role supplies related starting skills and equipment or materials.
 
-Characters begin with their generated needs at maximum.
+Available standard roles include:
 
-In the standard definitions:
+| Role | Related Skill | Starting Supplies |
+|---|---|---|
+| Peasant | None | None |
+| Butcher | Butchering | Animal carcasses |
+| Tanner | Tanning | Animal hides |
+| Miner | Mining | An iron pickaxe |
+| Smelter | Smelting | Iron ore and coal |
+| Blacksmith | Blacksmithing | Iron bars, coal, and wood |
+| Coinsmith | Coinsmithing | Copper bars and coal |
+| Wood Burner | Wood Burning | Wood |
+| Paper Maker | Paper Making | Animal hides |
+| Ink Maker | Ink Making | Coal |
+| Cartographer | Cartography | Parchment and ink |
+| Brewer | Brewing | Apples and water |
 
-| Race | Needs | Compatible Supplies |
-| --- | --- | --- |
-| Human | Hunger, Thirst | Fruit or Animal Meat for Hunger; Water for Thirst |
-| Dwarf | Hunger, Thirst | Fruit or Animal Meat for Hunger; Wine for Thirst |
+Hover over the role selection to view its description.
 
-Modified race and dietary definitions can change these requirements.
+Roles provide a starting point. They do not prevent your character from learning other skills or pursuing different activities.
 
-***
+Mods can add or change roles, related skills, and starting supplies.
 
-# Items
+### Starting Experience
 
-The Items tab currently configures starting currency.
+Starting experience sets the initial level of the selected role’s related skills.
 
-## Currency Type
+| Experience | Starting Level |
+|---|---:|
+| Untrained | 1 |
+| Beginner | 25 |
+| Apprentice | 50 |
+| Journeyman | 75 |
+| Master | 100 |
 
-Choose from the generated coin types.
+The default is **Untrained**. Roles without related skills do not use this setting.
 
-Standard choices include:
+---
 
-- Gold Coin
-- Platinum Coin
+## Skill Potential
 
-The choice is independent of race and destination. Starting with a foreign currency may require visiting a Bank before making local purchases.
+The **Potential** tab lets you configure each skill’s potential from **1 to 100**.
 
-***
+Potential determines the maximum XP that can be gained from a skill action.
 
-## Currency Amount
+You can:
+
+- Set each skill’s potential individually.
+- Use the **?** button to randomize an individual potential.
+- Use **Set All** to apply a preset to every skill.
+
+| Preset | Potential |
+|---|---:|
+| Untrained | 1 |
+| Beginner | 25 |
+| Apprentice | 50 |
+| Journeyman | 75 |
+| Master | 100 |
+
+Potential and starting experience are separate settings. Starting experience determines your initial skill level; potential affects subsequent XP gains.
+
+---
+
+## Starting Items and Currency
+
+Your selected role supplies its starting equipment and materials automatically.
+
+The **Items** tab controls your starting currency.
+
+### Currency Type
+
+Choose from the loaded coin types.
+
+Currency selection is independent of race and starting location. If you begin with foreign coins, you may need to exchange them at a bank before making local purchases.
+
+### Currency Amount
 
 The default starting amount is **100 coins**.
 
 Enter a nonnegative whole number. Zero is allowed.
 
-Starting coins are placed in the player's wallet and contribute to encumbrance.
+Coins are added to your wallet and contribute to encumbrance.
 
-The current screen does not provide starting equipment, food, or drink selection.
+---
 
-***
+## Starting Location
 
-# Start
+The **Start** tab offers two placement options.
 
-Choose one of two starting placement options.
+### Random
 
-## Random
+Places your character at random overworld coordinates.
 
-Places the player at random overworld coordinates.
+Placement is not restricted to settlements or land biomes.
 
-The location is not restricted to settlements or land biomes.
+### Random Settlement
 
-## Random Settlement
+Places your character on the overworld tile of a randomly selected settlement.
 
-Places the player on the overworld tile of a randomly selected settlement.
+Press **5** to enter its local map.
 
-This does not place the player inside its local town map. Enter the region to access its buildings.
+The settlement can belong to any race, regardless of your character’s ancestry or starting currency.
 
-The settlement is not restricted to the player's selected race or starting currency.
+---
 
-***
+## Beginning Play
 
-# Initial Skills
+When you select **Continue**:
 
-Characters initialize with these skills at level 1 and 0 XP:
-
-- Brewing
-- Mining
-- Strength
-- Speed
-
-Starting skill allocation is not currently available.
-
-At Strength level 1, maximum carrying capacity is 100.
-
-***
-
-# Beginning Play
-
-When the character is created:
-
-- Starting currency is added to the wallet.
-- The selected placement method determines the starting coordinates.
-- Nearby settlements are recorded as discovered locations.
+- Your character’s ancestry and body are generated.
+- Skill potentials and role-related skill levels are applied.
+- Starting equipment, materials, and currency are added.
+- Handedness is applied.
+- Your character is placed at the selected starting location.
+- Nearby locations are recorded in memory.
 - The game is saved before play begins.
 
-Use the Character Sheet to inspect ancestry, needs, inventory, wallet, skills, and discovered locations.
+Press **@** during play to inspect your character’s identity, needs, inventory, wallet, skills, and discovered locations.
