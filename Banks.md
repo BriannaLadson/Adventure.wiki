@@ -2,190 +2,148 @@
 
 Banks provide currency exchange and checking accounts.
 
-Each Bank uses its settlement's currency and shares the settlement's currency reserves.
+Each bank uses its settlement’s currency. Banking transactions have unlimited funding and do not depend on the town treasury.
 
-Enter a Bank building to access the **Bank** and **Checking** tabs.
+Step onto a bank’s entrance to access the **Bank** and **Checking** tabs.
 
-***
+---
 
-# Currency Exchange
+## Currency Exchange
 
-Currency exchange converts foreign coins carried by the player into the settlement's currency.
+Currency exchange converts foreign coins carried by your character into the settlement’s currency. A checking account is not required.
 
-A checking account is not required.
-
-## Exchanging Currency
+### Exchanging Currency
 
 1. Open the **Bank** tab.
 2. Select **Exchange Currency**.
 3. Choose a foreign currency from your wallet.
 4. Enter the number of coins to exchange.
-5. Review the exchange value, service fee, and amount received.
+5. Review the gross exchange value, service fee, and amount received.
 6. Select **OK** to complete the exchange.
 
-Only foreign currencies currently carried by the player appear in the currency list.
+Only foreign currencies currently carried by your character appear in the list.
 
-The exchange cannot proceed unless:
+An exchange requires:
 
-- The amount is a positive whole number.
-- The player has enough source coins.
-- The amount received after fees is greater than zero.
-- The Bank has enough settlement currency to pay the player.
+- A positive whole number of coins.
+- Enough source coins in your wallet.
+- A payout greater than zero after fees.
 
-***
+### Exchange Rates
 
-## Exchange Rates
+Exchange rates use the base values and quantities of the metal bars required to produce each coin.
 
-Exchange rates use the base values of the metal bars required to produce each coin.
-
-They do not use the coins' base value of 1 or current Market prices.
-
-The gross amount received is calculated as:
+They do not use current market prices.
 
 ```text
-Gross Coins = floor(Source Bar Value × Coins Exchanged / Target Bar Value)
+Currency Value = sum(Bar Base Value × Bar Quantity in Coin Recipe)
+
+Gross Coins = floor(Source Currency Value × Coins Exchanged / Target Currency Value)
 ```
 
-With the standard metal definitions:
+For example, if a Gold Coin’s currency value is 10 and a Platinum Coin’s is 20:
 
-| Currency | Corresponding Bar Base Value |
-| --- | --- |
-| Gold Coin | 10 |
-| Platinum Coin | 20 |
+- 2 Gold Coins exchange for 1 Platinum Coin before fees.
+- 1 Platinum Coin exchanges for 2 Gold Coins before fees.
 
-Before fees:
+Fractional results are rounded down. Modifying metal values or coin recipes can change exchange rates.
 
-- 2 Gold Coins exchange for 1 Platinum Coin.
-- 1 Platinum Coin exchanges for 2 Gold Coins.
+### Exchange Fees
 
-Fractional results are rounded down.
+Each bank receives a randomly generated exchange fee between **1% and 50%**.
 
-***
-
-## Exchange Fees
-
-Each Bank receives a randomly generated exchange fee between **1% and 10%**.
-
-The fee is calculated in the settlement's currency:
+The fee is charged in the settlement’s currency:
 
 ```text
 Fee = max(1, floor(Gross Coins × Fee Percentage / 100))
 Amount Received = Gross Coins − Fee
 ```
 
-The minimum fee is **one target coin**.
+The minimum fee is **one target coin**. Small exchanges may therefore produce no payout and cannot be completed.
 
-Small exchanges may therefore provide no payout and cannot be completed.
-
-### Example
-
-Exchanging 20 Gold Coins at a Bank using Platinum Coins:
+For example, exchanging 20 Gold Coins for Platinum Coins at a 5% fee, using currency values of 10 and 20:
 
 | Calculation | Amount |
-| --- | --- |
+|---|---|
 | Gross exchange value | 10 Platinum Coins |
-| Fee at 5%, with a minimum of 1 coin | 1 Platinum Coin |
-| Player receives | 9 Platinum Coins |
+| Fee, including the one-coin minimum | 1 Platinum Coin |
+| Amount received | 9 Platinum Coins |
 
-Fees vary between Banks, so exchanging the same amount elsewhere may produce a different payout.
+Fees vary between banks.
 
-***
+### NPC Currency Exchange
 
-# Checking Accounts
+NPCs can exchange foreign coins at their settlement’s bank.
 
-Checking accounts store settlement currency at an individual Bank.
+In the active town, an NPC travels to the bank before completing the exchange. Offscreen NPCs can resolve the exchange directly through their AI.
 
-Accounts are local to that Bank. Opening an account does not provide access to the balance at other Banks.
+NPC exchanges use the same currency values and bank fees as player exchanges.
 
-***
+---
 
-## Opening an Account
+## Checking Accounts
 
-Each Bank has a randomly generated minimum opening deposit between **1 and 100 coins**.
+Checking accounts store settlement currency at an individual bank.
 
-To open an account:
+Accounts belong to the character who opens them and are local to that bank. A balance at one bank cannot be accessed through another bank.
+
+### Opening an Account
+
+Each bank has a randomly generated minimum opening deposit between **1 and 100 coins**.
 
 1. Open the **Checking** tab.
 2. Review the minimum opening deposit.
 3. Enter an amount at least as large as the minimum.
 4. Select **Open Account**.
 
-The player must carry enough of the settlement's currency.
+Your character must carry enough of the settlement’s currency.
 
-The opening deposit becomes the account balance. It is not an account-opening fee.
+The opening deposit becomes the account balance. It is not a fee.
 
-Only one checking account per character can be opened at each Bank.
+Each character can have one checking account per bank.
 
-***
+### Deposits
 
-## Deposits
+Deposits transfer settlement currency from your wallet into your checking account.
 
-Deposits transfer settlement currency from the player's wallet into the account.
-
-To deposit:
-
-1. Enter a positive whole number in the amount field.
+1. Enter a positive whole number.
 2. Select **Deposit**.
 
-The player must have enough of the settlement's currency.
+Your wallet must contain enough local currency. The minimum opening deposit does not apply to later deposits.
 
-The minimum opening deposit does not apply to later deposits.
+### Withdrawals
 
-***
+Withdrawals transfer settlement currency from your checking account into your wallet.
 
-## Withdrawals
-
-Withdrawals transfer currency from the account to the player's wallet.
-
-To withdraw:
-
-1. Enter a positive whole number in the amount field.
+1. Enter a positive whole number.
 2. Select **Withdraw**.
 
-Both conditions must be met:
+Your account balance must cover the withdrawal. Withdrawals are independent of the settlement treasury.
 
-- The account balance covers the amount.
-- The Bank has enough settlement currency available.
+### Closing an Account
 
-An account balance records what the Bank owes the player. It does not reserve a separate supply of coins.
+Select **Close Account** to withdraw the remaining balance and remove the account.
 
-***
+An empty account can also be closed.
 
-## Closing an Account
+---
 
-Select **Close Account** to withdraw the entire remaining balance and remove the account.
-
-If the balance is greater than zero, the Bank must have enough currency to repay it.
-
-An empty account can be closed without a payout.
-
-***
-
-# Bank Reserves
-
-Banks share their settlement's wallet.
-
-Local trading, coin production, exchanges, deposits, and withdrawals can therefore affect the currency available for banking operations.
-
-A Bank may be unable to complete a withdrawal or close an account even when the player's recorded balance is sufficient.
-
-***
-
-# Currency Weight
+## Currency Weight
 
 Carried coins contribute to encumbrance.
 
-Depositing coins removes their weight from the player's carried total. Withdrawing or receiving exchanged coins adds their weight back.
+Depositing coins removes their weight from your carried total. Withdrawals and currency exchanges update your carried coin weight.
 
-***
+---
 
-# Current Limits
+## Current Limits
 
-Banks currently provide:
+Banks currently support:
 
-- Exchange into the local settlement currency
+- Currency exchange into the settlement’s currency
+- NPC currency exchange
 - Checking accounts
 - Deposits and withdrawals
 - Account closure
 
-Interest, loans, and transfers between Banks are not currently implemented.
+Interest, loans, and transfers between banks are not currently implemented.
